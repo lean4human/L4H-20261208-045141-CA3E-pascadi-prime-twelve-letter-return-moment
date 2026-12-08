@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative exponents use the same integer entry modulo p. At p = 2 the sign entry is 1 in the field.",
+      "clause": "letter-matrix",
+      "conclusion": "Every letter is a determinant-one matrix over the residue field.",
+      "definitions": "T^h has upper-right entry h and multiplying by S gives the four matrix entries in the Lean constructor.",
+      "dependencies": "Mathlib matrix determinant formula for two-by-two matrices and the ZMod integer cast.",
+      "hypotheses": "The target specializes p to primes. Both alternating coefficients are 1.",
+      "nonvacuity": "The admitted exponent h = 0 gives the generator S over every residue field.",
+      "quantifiers": "The step is defined for each exponent and used under p prime.",
+      "scope_and_credit": "The generators are Pascadi v2 (3.18) and the letter is used in the §2.5 prime-modulus formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer endpoints are included and fractional widths round down on the absolute-value scale.",
+      "clause": "integer-tuples",
+      "conclusion": "The box counts each literal ordered integer tuple once.",
+      "definitions": "Fin 12 → ℤ represents the tuple and piFinset constructs the Cartesian box.",
+      "dependencies": "Mathlib integer floor and Finset.Icc.",
+      "hypotheses": "Real H satisfies 1 ≤ H in the final assertion.",
+      "nonvacuity": "The zero tuple and both extrema of the box are admitted whenever H ≥ 1.",
+      "quantifiers": "Each of twelve ordered positions independently ranges over the same closed integer interval.",
+      "scope_and_credit": "The absolute-value interval comes directly from the sum in v2 §2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At odd p a product of −I does not contribute. At p = 2, −I equals I.",
+      "clause": "exact-identity",
+      "conclusion": "A tuple contributes one precisely when the ordered product is the identity matrix in SL₂(Fₚ).",
+      "definitions": "List.ofFn enumerates Fin 12 in increasing order, List.prod multiplies the ordered letters, and 1 is the identity of SL₂.",
+      "dependencies": "Mathlib list product and the identity and multiplication of the special linear group.",
+      "hypotheses": "The application has Γₚ(p) = {I}.",
+      "nonvacuity": "The zero tuple contributes since S² = −I and S^12 = I.",
+      "quantifiers": "The filter applies to every tuple in the box.",
+      "scope_and_credit": "The exact return in v2 §2.5 is the matrix count used for the moment. The projective count of (6.1) bounds it from above.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H = 1, H = Bp and p = 2 are included. No excluded prime or hidden range of widths occurs.",
+      "clause": "uniform-bound",
+      "conclusion": "The required inequality has the two summands H^5 and H^12/p^3.",
+      "definitions": "Natural cardinality casts to ℝ, the exponent ε uses real power, and 5, 12 and 3 are integer powers.",
+      "dependencies": "The source scale is (6.2) with q = 12 and H₁ = H₂ = H. The width condition is from (6.1) and the p^ε formulation is from §3.1.",
+      "hypotheses": "The common real width satisfies 1 ≤ H ≤ Bp.",
+      "nonvacuity": "The width interval includes H = 1 for every prime and B ≥ 1, and C is chosen before both p and H.",
+      "quantifiers": "For every fixed B ≥ 1 and ε > 0, one C > 0 works for every prime p and admissible H.",
+      "scope_and_credit": "Alexandru Pascadi authored the §2.5 problem and the general conjecture. The frozen text identifies how its definite bound specializes that conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a27f582b173758f101e90a7bee3eec8b4003dccdca9aafd37b3195a9e5f8df2c",
+  "repository": "lean4human/L4H-20261208-045141-CA3E-pascadi-prime-twelve-letter-return-moment",
+  "reviewer_operation": "site-review-h72qeN2aB70GbWXJT9j_BHVJDB9AuaB71vQJ0qM6YZw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four excerpts of the frozen manuscript cover the generators, ordered literal integer box, matrix identity, and the single quantified upper bound. I checked these against arXiv:2511.08445v2 §2.5, (3.18), §3.1 and (6.1)–(6.2), the v1 §2.5 and Conjecture 6.2 antecedents, and the journal text at DOI 10.1007/s00039-026-00746-0, §§2.5 and 6. The manuscript explicitly uses §2.5 to define R₁₂ and takes the bound's scale from §6, where q = 12 gives (q − 2)/2 = 5 and (H²)^6 = H^12.",
+  "source_digest": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405",
+  "target_id": "proposition"
+}

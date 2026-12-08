@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a prime $p$, work in $\\mathrm{SL}_2(\\mathbb F_p)$ with\n$$\nT=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n$$",
+      "id": "letter-matrix",
+      "lean_fragment": "⟨!![(h : ZMod p), -1; 1, 0], by simp [Matrix.det_fin_two]⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R_{12}(p,H)$ be the number of ordered integer tuples $(h_1,\\ldots,h_{12})$ with $|h_i|\\le H$ for every $i$, for which",
+      "id": "integer-tuples",
+      "lean_fragment": "Fintype.piFinset (fun _ : Fin 12 => Finset.Icc (-⌊H⌋ : ℤ) ⌊H⌋)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT^{h_1}S\\,T^{h_2}S\\cdots T^{h_{12}}S=I.\n$$\nThe identity is equality of matrices over $\\mathbb F_p$. Both alternating exponent coefficients are $1$. The intervals are closed and different integer tuples count separately even if they reduce to the same tuple modulo $p$.",
+      "id": "exact-identity",
+      "lean_fragment": "exact (box.filter fun h => pascadiPrimeTwelveWord p h = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed real $B\\ge 1$ and every $\\varepsilon>0$, does there exist $C=C(B,\\varepsilon)>0$ such that, for every prime $p$ and every real $H$ with $1\\le H\\le Bp$,\n$$\nR_{12}(p,H)\\le C p^\\varepsilon\\left(H^5+\\frac{H^{12}}{p^3}\\right)?\n$$",
+      "id": "uniform-bound",
+      "lean_fragment": "∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (p : ℕ), p.Prime → ∀ H : ℝ, 1 ≤ H → H ≤ B * (p : ℝ) →\n        (pascadiPrimeTwelveCount p H : ℝ) ≤\n          C * (p : ℝ) ^ ε * (H ^ (5 : ℕ) + H ^ (12 : ℕ) / (p : ℝ) ^ (3 : ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9675b9f83bd1ab4f971deabed1dafce9b7da40f5",
+  "reading": {
+    "en": {
+      "contribution": "Register the uniform estimate for the twelve-letter count in §2.5 using the specialization of the scale in (6.2).",
+      "credit": "Alexandru Pascadi raises the small fixed-order counting problem in arXiv:2511.08445v1 (2025), §2.5, retained in v2. Shkredov is credited in v2 for the moment inequality and large-order flattening. The quantitative comparison with Kowalski–Michel–Sawin in §2.5 concerns q = 8.",
+      "motivation": "Pascadi relates the twelfth singular-value moment for the prime-modulus Kloosterman amplifier to an ordered return count in SL₂(Fₚ).",
+      "statement": "For a prime $p$, work in $\\mathrm{SL}_2(\\mathbb F_p)$ with\n$$\nT=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n$$\nLet $R_{12}(p,H)$ be the number of ordered integer tuples $(h_1,\\ldots,h_{12})$ with $|h_i|\\le H$ for every $i$, for which\n$$\nT^{h_1}S\\,T^{h_2}S\\cdots T^{h_{12}}S=I.\n$$\nThe identity is equality of matrices over $\\mathbb F_p$. Both alternating exponent coefficients are $1$. The intervals are closed and different integer tuples count separately even if they reduce to the same tuple modulo $p$.\n\nFor every fixed real $B\\ge 1$ and every $\\varepsilon>0$, does there exist $C=C(B,\\varepsilon)>0$ such that, for every prime $p$ and every real $H$ with $1\\le H\\le Bp$,\n$$\nR_{12}(p,H)\\le C p^\\varepsilon\\left(H^5+\\frac{H^{12}}{p^3}\\right)?\n$$\n\nThe count is the sum in the prime-modulus formula of §2.5 with $q=12$. The proposed bound uses the scale predicted by (6.2) for $q=12$ and $H_1=H_2=H$.",
+      "title": "Pascadi’s twelve-letter return count for prime moduli"
+    },
+    "zh": {
+      "contribution": "登记第 2.5 节的十二项回返计数上界，采用式（6.2）特化后的一致量级。",
+      "credit": "Alexandru Pascadi 在 arXiv:2511.08445v1（2025 年）第 2.5 节提及这个小阶计数问题，v2 保留。v2 将矩不等式和大阶平坦化归功于 Shkredov。第 2.5 节与 Kowalski、Michel、Sawin 的定量比较对应八项情形。",
+      "motivation": "Pascadi 将素数模克洛斯特曼和放大器的十二阶奇异值矩与 SL₂(Fₚ) 中的有序回返计数联系起来。",
+      "statement": "对素数 $p$，在 $\\mathrm{SL}_2(\\mathbb F_p)$ 中取\n$$\nT=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n$$\n记 $R_{12}(p,H)$ 为满足下式的有序整数元组 $(h_1,\\ldots,h_{12})$ 的个数，其中每个 $i$ 均满足 $|h_i|\\le H$：\n$$\nT^{h_1}S\\,T^{h_2}S\\cdots T^{h_{12}}S=I.\n$$\n等式在 $\\mathbb F_p$ 上按矩阵判定。两个交替指数系数均为 $1$。区间包含端点，模 $p$ 约化后相同的不同整数元组分别计数。\n\n对每个固定实数 $B\\ge 1$ 及每个 $\\varepsilon>0$，是否存在 $C=C(B,\\varepsilon)>0$，使所有素数 $p$ 和所有满足 $1\\le H\\le Bp$ 的实数 $H$ 都满足\n$$\nR_{12}(p,H)\\le C p^\\varepsilon\\left(H^5+\\frac{H^{12}}{p^3}\\right)?\n$$\n\n这里的计数是第 2.5 节素数模公式取 $q=12$ 时的求和项。所问上界采用式（6.2）在 $q=12$ 且 $H_1=H_2=H$ 时预期的量级。",
+      "title": "Pascadi 的素数模十二项回返计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045141-CA3E-pascadi-prime-twelve-letter-return-moment",
+  "review_scope": {
+    "boundary_cases": "The prime 2, endpoints H = 1 and H = Bp, fractional widths, and repeated reductions of distinct ordered integer tuples are all included.",
+    "correspondence": {
+      "conclusion": "For each B and ε one positive real C bounds the entire count by C p^ε (H^5 + H^12 / p^3) uniformly in p and H.",
+      "correspondence": "For integral h, |h| ≤ H is equivalent to -⌊H⌋ ≤ h ≤ ⌊H⌋. The product of the ordered list agrees with the twelve written factors and the filter tests equality to I in SL₂(Fₚ).",
+      "definitions": "The entrywise encoding of T^h S in ZMod p gives [[h, -1], [1, 0]] in the special linear group. Fin 12 indexes the ordered integer tuple.",
+      "hypotheses": "The target takes all primes, both exponent coefficients fixed to 1, a common real width 1 ≤ H ≤ Bp, and every ε > 0. B ≥ 1 is an arbitrary fixed upper-width constant.",
+      "reviewer": "site-review-h72qeN2aB70GbWXJT9j_BHVJDB9AuaB71vQJ0qM6YZw",
+      "scope": "The frozen claim is the prime, equal-width, unit-coefficient, exact-identity application. The projective count in (6.1) dominates it. No bilinear threshold is part of the frozen mathematical claim.",
+      "source_statement": "Pascadi arXiv:2511.08445v2 §2.5, prime-modulus specialization of (2.2), explicitly lists q = 12. The frozen manuscript specifies the estimate using §6, (6.1)–(6.2)."
+    },
+    "dependencies": "The target uses Mathlib. Source definitions are in (3.18), the indicator count is in §2.5, the width regime and upper-bound scale are in (6.1)–(6.2), and §3.1 explains the subpower quantifier.",
+    "domains": "p is a natural prime and ZMod p is its residue field. The twelve tuple coordinates are integers and H, B, ε, and C are real.",
+    "nonvacuity": "For any admitted p and H the zero tuple is in the closed box and S^12 = I. In particular p = 2, B = H = 1 is admitted.",
+    "preparer": "site-publication-9675b9f83bd1ab4f971deabed1dafce9b7da40f5",
+    "reviewer": "site-review-h72qeN2aB70GbWXJT9j_BHVJDB9AuaB71vQJ0qM6YZw",
+    "source_sha256": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405",
+    "target_digest": "3eaa5bde687baab2b9a12717b0759c44264c36c6c9f4f72c511e07009ed9236d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Pascadi"
+    ],
+    "locator": "§2.5, the prime-modulus specialization of (2.2) and the paragraph naming q=12. The quantitative scale and width regime come from §6, Conjecture 6.1, (6.1)–(6.2).",
+    "path": "README.md",
+    "prior_credit": "Pascadi attributes the prime-modulus moment inequality and the large-order flattening approach to Shkredov [46, 47]. Pascadi derives a conditional application for q=8 and compares its length threshold with the result of Kowalski, Michel and Sawin [33]. The fixed-q=12 scale here comes from Pascadi’s general Conjecture 6.1.",
+    "revision": "9675b9f83bd1ab4f971deabed1dafce9b7da40f5",
+    "sha256": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405"
+  },
+  "source_digest": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405",
+  "sources": {
+    "README.md": {
+      "sha256": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\n/-- The matrix of one letter T^h S over ZMod p. Both alternating coefficients are 1. -/\ndef pascadiPrimeTwelveStep (p : ℕ) (h : ℤ) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod p) :=\n  ⟨!![(h : ZMod p), -1; 1, 0], by simp [Matrix.det_fin_two]⟩\n\n/-- The ordered product in increasing position, with equality tested in SL₂. -/\ndef pascadiPrimeTwelveWord (p : ℕ) (h : Fin 12 → ℤ) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod p) :=\n  (List.ofFn fun i => pascadiPrimeTwelveStep p (h i)).prod\n\n/-- The count uses integer tuples in the common closed interval. -/\nnoncomputable def pascadiPrimeTwelveCount (p : ℕ) (H : ℝ) : ℕ := by\n  classical\n  let box := Fintype.piFinset (fun _ : Fin 12 => Finset.Icc (-⌊H⌋ : ℤ) ⌊H⌋)\n  exact (box.filter fun h => pascadiPrimeTwelveWord p h = 1).card\n\n/-- The conjectural scale of (6.2) for the twelve-letter count in §2.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (p : ℕ), p.Prime → ∀ H : ℝ, 1 ≤ H → H ≤ B * (p : ℝ) →\n        (pascadiPrimeTwelveCount p H : ℝ) ≤\n          C * (p : ℝ) ^ ε * (H ^ (5 : ℕ) + H ^ (12 : ℕ) / (p : ℝ) ^ (3 : ℕ))\n",
+    "state": "preparing",
+    "target_digest": "3eaa5bde687baab2b9a12717b0759c44264c36c6c9f4f72c511e07009ed9236d"
+  },
+  "target_id": "proposition"
+}
