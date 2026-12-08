@@ -24,6 +24,30 @@
           "value": "这一上界将控制素数模克洛斯特曼和双线性型估计中的十二阶奇异值矩所涉及的回返计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime 2, endpoints H = 1 and H = Bp, fractional widths, and repeated reductions of distinct ordered integer tuples are all included.",
+        "correspondence": {
+          "conclusion": "For each B and ε one positive real C bounds the entire count by C p^ε (H^5 + H^12 / p^3) uniformly in p and H.",
+          "correspondence": "For integral h, |h| ≤ H is equivalent to -⌊H⌋ ≤ h ≤ ⌊H⌋. The product of the ordered list agrees with the twelve written factors and the filter tests equality to I in SL₂(Fₚ).",
+          "definitions": "The entrywise encoding of T^h S in ZMod p gives [[h, -1], [1, 0]] in the special linear group. Fin 12 indexes the ordered integer tuple.",
+          "hypotheses": "The target takes all primes, both exponent coefficients fixed to 1, a common real width 1 ≤ H ≤ Bp, and every ε > 0. B ≥ 1 is an arbitrary fixed upper-width constant.",
+          "reviewer": "site-review-h72qeN2aB70GbWXJT9j_BHVJDB9AuaB71vQJ0qM6YZw",
+          "scope": "The frozen claim is the prime, equal-width, unit-coefficient, exact-identity application. The projective count in (6.1) dominates it. No bilinear threshold is part of the frozen mathematical claim.",
+          "source_statement": "Pascadi arXiv:2511.08445v2 §2.5, prime-modulus specialization of (2.2), explicitly lists q = 12. The frozen manuscript specifies the estimate using §6, (6.1)–(6.2)."
+        },
+        "dependencies": "The target uses Mathlib. Source definitions are in (3.18), the indicator count is in §2.5, the width regime and upper-bound scale are in (6.1)–(6.2), and §3.1 explains the subpower quantifier.",
+        "domains": "p is a natural prime and ZMod p is its residue field. The twelve tuple coordinates are integers and H, B, ε, and C are real.",
+        "evidence": {
+          "audit_sha256": "7383786557528b9ad06f8527401a044056a29fa173cc5c46b717aa1447bf9356",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a27f582b173758f101e90a7bee3eec8b4003dccdca9aafd37b3195a9e5f8df2c"
+        },
+        "nonvacuity": "For any admitted p and H the zero tuple is in the closed box and S^12 = I. In particular p = 2, B = H = 1 is admitted.",
+        "preparer": "site-publication-9675b9f83bd1ab4f971deabed1dafce9b7da40f5",
+        "reviewer": "site-review-h72qeN2aB70GbWXJT9j_BHVJDB9AuaB71vQJ0qM6YZw",
+        "source_sha256": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405",
+        "target_digest": "3eaa5bde687baab2b9a12717b0759c44264c36c6c9f4f72c511e07009ed9236d"
+      },
       "source": {
         "authors": [
           "Alexandru Pascadi"
@@ -34,7 +58,7 @@
         "revision": "9675b9f83bd1ab4f971deabed1dafce9b7da40f5",
         "sha256": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3eaa5bde687baab2b9a12717b0759c44264c36c6c9f4f72c511e07009ed9236d"
     }
   }
