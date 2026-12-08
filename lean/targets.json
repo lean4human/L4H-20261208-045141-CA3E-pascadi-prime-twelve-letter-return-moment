@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045141-CA3E-pascadi-prime-twelve-letter-return-moment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a prime $p$, work in $\\mathrm{SL}_2(\\mathbb F_p)$ with\n$$\nT=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n$$\nLet $R_{12}(p,H)$ be the number of ordered integer tuples $(h_1,\\ldots,h_{12})$ with $|h_i|\\le H$ for every $i$, for which\n$$\nT^{h_1}S\\,T^{h_2}S\\cdots T^{h_{12}}S=I.\n$$\nThe identity is equality of matrices over $\\mathbb F_p$. Both alternating exponent coefficients are $1$. The intervals are closed and different integer tuples count separately even if they reduce to the same tuple modulo $p$.\n\nFor every fixed real $B\\ge 1$ and every $\\varepsilon>0$, does there exist $C=C(B,\\varepsilon)>0$ such that, for every prime $p$ and every real $H$ with $1\\le H\\le Bp$,\n$$\nR_{12}(p,H)\\le C p^\\varepsilon\\left(H^5+\\frac{H^{12}}{p^3}\\right)?\n$$\n\nThe count is the sum in the prime-modulus formula of §2.5 with $q=12$. The proposed bound uses the scale predicted by (6.2) for $q=12$ and $H_1=H_2=H$.",
+          "title": "Pascadi’s twelve-letter return count for prime moduli",
+          "value": "The bound would give quantitative control of the return count in the twelfth singular-value moment used to estimate bilinear forms with Kloosterman sums at prime moduli."
+        },
+        "zh": {
+          "statement": "对素数 $p$，在 $\\mathrm{SL}_2(\\mathbb F_p)$ 中取\n$$\nT=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n$$\n记 $R_{12}(p,H)$ 为满足下式的有序整数元组 $(h_1,\\ldots,h_{12})$ 的个数，其中每个 $i$ 均满足 $|h_i|\\le H$：\n$$\nT^{h_1}S\\,T^{h_2}S\\cdots T^{h_{12}}S=I.\n$$\n等式在 $\\mathbb F_p$ 上按矩阵判定。两个交替指数系数均为 $1$。区间包含端点，模 $p$ 约化后相同的不同整数元组分别计数。\n\n对每个固定实数 $B\\ge 1$ 及每个 $\\varepsilon>0$，是否存在 $C=C(B,\\varepsilon)>0$，使所有素数 $p$ 和所有满足 $1\\le H\\le Bp$ 的实数 $H$ 都满足\n$$\nR_{12}(p,H)\\le C p^\\varepsilon\\left(H^5+\\frac{H^{12}}{p^3}\\right)?\n$$\n\n这里的计数是第 2.5 节素数模公式取 $q=12$ 时的求和项。所问上界采用式（6.2）在 $q=12$ 且 $H_1=H_2=H$ 时预期的量级。",
+          "title": "Pascadi 的素数模十二项回返计数",
+          "value": "这一上界将控制素数模克洛斯特曼和双线性型估计中的十二阶奇异值矩所涉及的回返计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Pascadi"
+        ],
+        "locator": "§2.5, the prime-modulus specialization of (2.2) and the paragraph naming q=12. The quantitative scale and width regime come from §6, Conjecture 6.1, (6.1)–(6.2).",
+        "path": "README.md",
+        "prior_credit": "Pascadi attributes the prime-modulus moment inequality and the large-order flattening approach to Shkredov [46, 47]. Pascadi derives a conditional application for q=8 and compares its length threshold with the result of Kowalski, Michel and Sawin [33]. The fixed-q=12 scale here comes from Pascadi’s general Conjecture 6.1.",
+        "revision": "9675b9f83bd1ab4f971deabed1dafce9b7da40f5",
+        "sha256": "7651710070ae1cf4f690057bbc8626490433b7622e937f4b80f3a257f7462405"
+      },
+      "state": "preparing",
+      "target_digest": "3eaa5bde687baab2b9a12717b0759c44264c36c6c9f4f72c511e07009ed9236d"
+    }
+  }
 }
